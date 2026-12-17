@@ -1,0 +1,17 @@
+{
+  "name": "@vitest/test-pool-node-instances",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#test-utils": "@vitest/internal-testing-helpers"
+  },
+  "scripts": {
+    "test": "vitest run fallback.test.ts",
+    "test:native": "vitest run native.test.ts"
+  },
+  "devDependencies": {
+    "@vitest/internal-testing-helpers": "workspace:*",
+    "@vitest/pool-node-instances": "workspace:*",
+    "vitest": "workspace:*"
+  }
+}
