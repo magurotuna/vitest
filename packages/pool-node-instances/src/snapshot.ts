@@ -156,7 +156,7 @@ function cacheDir(): string {
  * directory like /tmp, which root owns and which has the sticky bit, so that
  * another user cannot rename the directory after the check.
  */
-function prepareCacheDir(dir: string, uid = process.geteuid?.()): boolean {
+export function prepareCacheDir(dir: string, uid = process.geteuid?.()): boolean {
   try {
     mkdirSync(dir, { mode: 0o700 })
   } catch (error) {

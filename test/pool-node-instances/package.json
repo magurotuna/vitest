@@ -6,12 +6,16 @@
     "#test-utils": "@vitest/internal-testing-helpers"
   },
   "scripts": {
-    "test": "vitest run fallback.test.ts",
-    "test:native": "vitest run native.test.ts"
+    "test": "vitest run fallback.test.ts unit/",
+    "test:native": "vitest run native.test.ts && node addon.mjs && node run.mjs && node api.mjs && node watch.mjs && node close.mjs"
   },
   "devDependencies": {
+    "@vitest/coverage-istanbul": "workspace:*",
+    "@vitest/coverage-v8": "workspace:*",
     "@vitest/internal-testing-helpers": "workspace:*",
     "@vitest/pool-node-instances": "workspace:*",
+    "node-gyp": "catalog:",
+    "pathe": "catalog:",
     "vitest": "workspace:*"
   }
 }

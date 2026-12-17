@@ -379,7 +379,7 @@ function spawnHost(
 // The V8 coverage provider reads coverage through node:inspector in each
 // test file's Environment. Like Vitest, treat every provider other than
 // istanbul as one that may need it.
-function usesInspectorCoverage(options: PoolOptions): boolean {
+export function usesInspectorCoverage(options: PoolOptions): boolean {
   const coverage = options.project.vitest.config.coverage
   return Boolean(coverage?.enabled && coverage.provider !== 'istanbul')
 }
@@ -411,7 +411,7 @@ function cachedJson(value: object): string {
   return cached
 }
 
-function hostKey(options: PoolOptions, context: PoolContext): string {
+export function hostKey(options: PoolOptions, context: PoolContext): string {
   return `${JSON.stringify(context.hostScript ?? hostScript)}\0${JSON.stringify(context.addon)}\0${cachedJson(options.execArgv)}\0${cachedJson(options.env)}\0${needsInspector(options, context)}\0${usesInspectorCoverage(options)}\0${context.resolveCache}\0${usesSnapshotBlob(options, context)}`
 }
 
@@ -564,7 +564,7 @@ function getRegistry(options: PoolOptions): Registry {
 
 // The default memory limit of a child process is like the one that Vitest uses
 // for the workers of vmForks and vmThreads.
-function defaultMemoryLimit(
+export function defaultMemoryLimit(
   project: PoolOptions['project'],
   ...system: [constrained?: number, total?: number, cpus?: number]
 ): number {
