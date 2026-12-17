@@ -52,8 +52,10 @@ test('detect returns a reason when VITEST_POOL_NODE_INSTANCES=0 is set', () => {
   expect(detect()).toEqual({ reason: 'VITEST_POOL_NODE_INSTANCES=0 is set' })
 })
 
-test('nodeInstances validates memoryLimit even when falling back to forks', () => {
+test('nodeInstances falls back to forks when disabled unless fallback is error, and validates memoryLimit', () => {
   vi.stubEnv('VITEST_POOL_NODE_INSTANCES', '0')
+  expect(nodeInstances().name).toBe('forks')
+  expect(() => nodeInstances({ fallback: 'error' })).toThrow('VITEST_POOL_NODE_INSTANCES=0')
   expect(nodeInstances({ memoryLimit: '10%' }).name).toBe('forks')
   expect(() => nodeInstances({ memoryLimit: 0.5 })).toThrow(
     'memoryLimit must be a number of bytes (at least 1) or a positive percentage',

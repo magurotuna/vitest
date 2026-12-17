@@ -14,7 +14,6 @@
     "./docs/**",
     "./bench/**",
     "./test/e2e/**",
-    "./test/pool-node-instances/fixtures/**",
     "./test/typescript/**",
     "./test/browser/**",
     "**/coverage/fixtures/**",
