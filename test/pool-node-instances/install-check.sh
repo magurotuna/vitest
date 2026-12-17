@@ -11,6 +11,8 @@ pnpm --filter vitest --filter @vitest/mocker --filter @vitest/spy \
 version=$(node -p "require('./packages/vitest/package.json').version")
 vite=$(node -p "require('vite/package.json').version")
 pool="$root/vitest-pool-node-instances-$version.tgz"
+tar -xzf "$pool" -C "$root" package/prebuilds
+diff -r packages/pool-node-instances/prebuilds "$root/package/prebuilds"
 
 # Yarn can add node-gyp when a published script mentions it.
 tar -xOzf "$pool" package/package.json | node -e '
@@ -47,7 +49,8 @@ JSON
     yarn)
       printf 'nodeLinker: node-modules\nenableScripts: true\nenableGlobalCache: false\n' > .yarnrc.yml
       touch yarn.lock
-      npx -y corepack@0.34.0 yarn@4.18.1 install
+      # The temporary consumer has no lockfile yet, even on CI.
+      npx -y corepack@0.34.0 yarn@4.18.1 install --no-immutable
       ;;
     pnpm)
       cat > pnpm-workspace.yaml <<YAML
