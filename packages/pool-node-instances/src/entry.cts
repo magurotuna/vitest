@@ -286,7 +286,7 @@ const ADDON_HINT =
   '\n[@vitest/pool-node-instances] This child process loaded this native addon before, for an earlier test file or an earlier run. ' +
   'Node.js can load an addon that is not context-aware (for example, an addon that uses NODE_MODULE()) ' +
   "only once in a process. Run the test files that use this addon in a separate project with pool: 'forks'. " +
-  'See https://vitest.dev/config/pool'
+  'See https://vitest.dev/config/pool#node-instances'
 const loadedByEarlierFile = (filename: string): boolean =>
   !setHas(addonsHere, filename) && addons.has(filename)
 // apply() below gives `this` to it.
